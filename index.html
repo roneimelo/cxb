@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custo-Benefício · Escrevente TJSP 2026 — Curso Aprimorar</title>
+<style>
+  :root {
+    --bg: #D9D9D9;
+    --navy: #002060;
+    --orange: #FCB11C;
+    --red: #C00000;
+    --gray: #404040;
+    --row: #F2F2F2;
+    --soft-blue: #E8F1FA;
+    --soft-red: #FDE8E8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #1B2432;
+    color: #000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 14px 16px;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1280px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    background: #2C3A50;
+    color: #fff;
+    border: 2px solid transparent;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .btn:hover { background: #3A4D6B; }
+  .btn.active {
+    background: var(--navy);
+    border-color: var(--orange);
+    color: #fff;
+  }
+  .btn.fs {
+    background: var(--orange);
+    color: var(--navy);
+  }
+  .btn.fs:hover { filter: brightness(1.06); }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1280px;
+    background: var(--bg);
+    border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.45);
+    padding: 22px 38px 18px;
+  }
+  .slide.active { display: block; }
+
+  .top-chrome {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 10px;
+  }
+  .top-bar { height: 7px; background: var(--navy); }
+  .top-sec {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+  h1 {
+    font-size: clamp(22px, 2.3vw, 30px);
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .accent {
+    width: 110px;
+    height: 5px;
+    background: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(13px, 1.25vw, 16px);
+    background: #fff;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 10px;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid #CFD6E0;
+  }
+  td {
+    padding: 8px 10px;
+    border: 1px solid #CFD6E0;
+    vertical-align: middle;
+    line-height: 1.3;
+  }
+  tr:nth-child(even) td { background: var(--row); }
+  tr.soft-blue td { background: var(--soft-blue); }
+  tr.soft-red td { background: var(--soft-red); }
+  td.c, th.c { text-align: center; }
+  td.lead { color: var(--navy); font-weight: 700; }
+
+  .hl {
+    background: #FFFF00;
+    color: #000;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+  .red { color: var(--red); font-weight: 700; }
+
+  .alert-box {
+    margin-top: 14px;
+    background: var(--soft-red);
+    border: 2px solid var(--red);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: clamp(13.5px, 1.25vw, 16px);
+    line-height: 1.42;
+  }
+  .alert-box p + p { margin-top: 6px; }
+
+  .note {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--gray);
+    line-height: 1.38;
+  }
+
+  .footer {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pill {
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 8px;
+  }
+  .foot-mid { font-size: 13px; color: var(--gray); }
+  .foot-logo { height: 42px; width: auto; }
+
+  @media (max-width: 720px) {
+    .slide { padding: 14px 12px; }
+    .top-bar { display: none; }
+    .top-chrome { grid-template-columns: 1fr; text-align: center; }
+    table { font-size: 12.5px; }
+    th, td { padding: 6px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tabs">
+    <button class="btn active" id="tab1" onclick="showSlide(1)">1 · Custo-Benefício (Bloco de Direito)</button>
+    <button class="btn" id="tab2" onclick="showSlide(2)">2 · Crimes contra a Adm. × Sindicância / PAD</button>
+  </div>
+  <button class="btn fs" onclick="toggleFS()">Tela cheia</button>
+</div>
+
+<!-- SLIDE 1: CUSTO-BENEFÍCIO -->
+<section class="slide active" id="slide1">
+  <div class="top-chrome">
+    <div class="top-bar"></div>
+    <div class="top-sec">Estratégia de Estudo · Bloco II (Direito)</div>
+    <div class="top-bar"></div>
+  </div>
+  <h1>Mapa de Custo-Benefício: Palavras a Estudar por Questão</h1>
+  <div class="accent"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="c" style="width:48px">#</th>
+        <th style="width:30%">Matéria / Norma</th>
+        <th class="c" style="width:16%">Palavras / questão</th>
+        <th class="c" style="width:11%">Q. (2025)</th>
+        <th>Leitura estratégica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="c lead">1</td>
+        <td class="lead">Direito Constitucional</td>
+        <td class="c"><span class="hl">1.670</span></td>
+        <td class="c">5</td>
+        <td>Melhor retorno do bloco (~16× menos texto que Normas)</td>
+      </tr>
+      <tr>
+        <td class="c lead">2</td>
+        <td class="lead">Direito Penal</td>
+        <td class="c"><span class="hl">1.720</span></td>
+        <td class="c">4</td>
+        <td>Altíssimo retorno por página lida</td>
+      </tr>
+      <tr>
+        <td class="c lead">3</td>
+        <td class="lead">Processo Penal</td>
+        <td class="c">3.650</td>
+        <td class="c">5</td>
+        <td>Bom equilíbrio volume × pontuação</td>
+      </tr>
+      <tr class="soft-blue">
+        <td class="c lead">4</td>
+        <td class="lead">Res. 963 (Leg. Interna)</td>
+        <td class="c"><span class="hl">3.650</span></td>
+        <td class="c">1 (q. 42)</td>
+        <td>Norma pequena: custo-benefício de Proc. Penal</td>
+      </tr>
+      <tr>
+        <td class="c lead">5</td>
+        <td class="lead">Direito Administrativo</td>
+        <td class="c">4.140</td>
+        <td class="c">6</td>
+        <td>Maior peso do bloco (6 questões)</td>
+      </tr>
+      <tr class="soft-blue">
+        <td class="c lead">6</td>
+        <td class="lead">LC 1.111 — Carreiras (Leg. Int.)</td>
+        <td class="c"><span class="hl">4.610</span></td>
+        <td class="c">1 (q. 44)</td>
+        <td>Norma curta (sem anexos de salários)</td>
+      </tr>
+      <tr class="soft-blue">
+        <td class="c lead">7</td>
+        <td class="lead">Res. 850 (Leg. Interna)</td>
+        <td class="c"><span class="hl">5.060</span></td>
+        <td class="c">1 (q. 43)</td>
+        <td>As 3 pequenas (~16 págs. juntas) = 3 de 5 questões</td>
+      </tr>
+      <tr>
+        <td class="c lead">8</td>
+        <td class="lead">Processo Civil</td>
+        <td class="c">6.660</td>
+        <td class="c">5</td>
+        <td>Extenso, mas garante 5 questões</td>
+      </tr>
+      <tr class="soft-red">
+        <td class="c lead">9</td>
+        <td class="lead">Regimento Interno (Leg. Int.)</td>
+        <td class="c"><span class="red">27.110</span></td>
+        <td class="c">1 (q. 45)</td>
+        <td>Volume pesado: focar só nos pontos de maior incidência</td>
+      </tr>
+      <tr class="soft-red">
+        <td class="c lead">10</td>
+        <td class="lead">Normas da Corregedoria (Leg. Int.)</td>
+        <td class="c"><span class="red">27.140</span></td>
+        <td class="c">1 (q. 46)</td>
+        <td>Estudo cirúrgico: alvos da VUNESP e pegadinhas clássicas</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">
+    <strong>Ressalva:</strong> recorte baseado na prova de <strong>2025</strong> (única no novo formato de 30 questões de Direito; de 2018 a 2024 eram 40 questões e Normas sozinha tinha 5). Na LC 1.111 foram contadas 4.607 palavras sem os anexos de salários (o item 6.2 do edital não os exclui expressamente).
+  </p>
+
+  <div class="footer">
+    <div class="pill">Edital TJSP 2026 · Prova 2025 (30 questões)</div>
+    <div class="foot-mid">Escrevente TJSP 2026 · Curso Aprimorar</div>
+    <img class="foot-logo" src="logo.png" alt="Aprimorar Cursos">
+  </div>
+</section>
+
+<!-- SLIDE 2: CRIMES X SINDICÂNCIA / PAD -->
+<section class="slide" id="slide2">
+  <div class="top-chrome">
+    <div class="top-bar"></div>
+    <div class="top-sec">Não confunda · Penal × Estatuto</div>
+    <div class="top-bar"></div>
+  </div>
+  <h1>Crimes contra a Administração (CP) × Sindicância e PAD</h1>
+  <div class="accent"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">Crime (Código Penal)</th>
+        <th style="width:52%">Verbo-chave / Conduta</th>
+        <th style="width:22%">Pena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="lead">Concussão (art. 316)</td>
+        <td><span class="red">EXIGIR</span> vantagem indevida (impõe em razão do cargo)</td>
+        <td>Reclusão 2–12a + multa</td>
+      </tr>
+      <tr>
+        <td class="lead">Corrupção passiva (art. 317)</td>
+        <td><span class="red">SOLICITAR</span>, <span class="red">RECEBER</span> ou <span class="red">ACEITAR PROMESSA</span> (§ 2º privilegiada: cede a pedido/influência → 3m–1a)</td>
+        <td>Reclusão 2–12a + multa (+1/3 se infringe)</td>
+      </tr>
+      <tr>
+        <td class="lead">Peculato (art. 312)</td>
+        <td><span class="red">APROPRIAR-SE</span> ou <span class="red">DESVIAR</span> bem sob sua <strong>posse</strong> (§ 1º furto: <strong>sem posse</strong>; § 2º culposo: 3m–1a)</td>
+        <td>Reclusão 2–12a + multa</td>
+      </tr>
+      <tr>
+        <td class="lead">Prevaricação (art. 319)</td>
+        <td>Retardar/omitir ato ou agir contra a lei por <span class="hl">interesse ou sentimento PESSOAL</span></td>
+        <td>Detenção 3m–1a + multa</td>
+      </tr>
+      <tr>
+        <td class="lead">Condescendência (art. 320)</td>
+        <td>Deixar, por <span class="hl">INDULGÊNCIA</span>, de responsabilizar subordinado ou comunicar</td>
+        <td>Detenção 15d–1m ou multa</td>
+      </tr>
+      <tr class="soft-blue">
+        <td class="lead">Sistema / Livros (aula hoje)</td>
+        <td><strong>313-A</strong> dados falsos (2–12a) · <strong>313-B</strong> alterar sistema s/ autoriz. (3m–2a) · <strong>314</strong> extraviar livro (1–4a) · <strong>325 §1º I</strong> <span class="red">emprestar senha</span> (6m–2a; c/ dano 2–6a)</td>
+        <td>Crime funcional → PAD obrigatório</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert-box">
+    <p><strong>⚠ PONTE COM O ESTATUTO (Lei 10.261/68 · p. 670):</strong> <strong>Sindicância (art. 269):</strong> repreensão, suspensão ou multa (prazo <strong>60 dias</strong>).</p>
+    <p><strong>PAD obrigatório (art. 270):</strong> demissão, <span class="hl">demissão a bem do serviço público</span> ou cassação (prazo <strong>90 dias</strong> da citação). Crime contra a Administração = <strong>art. 257, II</strong> → <span class="red">sempre PAD</span> (além do processo criminal).</p>
+  </div>
+
+  <div class="footer">
+    <div class="pill">Apostila Aprimorar · pp. 226–232 e 670</div>
+    <div class="foot-mid">Escrevente TJSP 2026 · Curso Aprimorar</div>
+    <img class="foot-logo" src="logo.png" alt="Aprimorar Cursos">
+  </div>
+</section>
+
+<script>
+  function showSlide(n) {
+    document.getElementById('slide1').classList.toggle('active', n === 1);
+    document.getElementById('slide2').classList.toggle('active', n === 2);
+    document.getElementById('tab1').classList.toggle('active', n === 1);
+    document.getElementById('tab2').classList.toggle('active', n === 2);
+  }
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === '2') showSlide(2);
+    if (e.key === 'ArrowLeft' || e.key === '1') showSlide(1);
+  });
+</script>
+</body>
+</html>
